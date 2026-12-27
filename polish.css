@@ -1,0 +1,180 @@
+﻿/* Shared surface colors for the timer, settings and compact view. */
+main,main.glass{
+  --panel:#fff8ef;--soft:#f4e7d8;--line:#dbc8b7;--muted:#73594f;
+  --accent:#b13f2e;--on-accent:#fffaf5;--focus:#116960;
+  --ink:#382b32;--primary:#b53d2b;--primary-text:white;
+  --track:#dfcfc3;--fill:#c54d35;--rim-color:#ffffffdc;
+  --lens:#fffdf9ad;--shade:#71432616;--wash:#fff7ed;
+  --sky:linear-gradient(165deg,#fffaf3 22%,#fff0dd 68%,#ffe8c8);
+  color:var(--ink)
+}
+main.night,main.glass.night{
+  --panel:#20223e;--soft:#303451;--line:#4e5678;--muted:#c0c6e4;
+  --accent:#ffba94;--on-accent:#302031;--focus:#ffd79b;
+  --ink:#f7f5ff;--primary:#ffc09f;--primary-text:#2e2030;
+  --track:#505979;--fill:#ffb48c;--rim-color:#f5f8ff55;
+  --lens:#b5c3ff18;--shade:#0909212b;--wash:#252948;
+  --sky:linear-gradient(175deg,#181d39 5%,#292f57 51%,#695a8b 75%,#f7a999 96%)
+}
+main:not(.aqua) #face{background:var(--sky)}
+main #settings,main.glass #settings{background:linear-gradient(160deg,var(--panel),var(--wash))}
+main.glass #settings{background:radial-gradient(ellipse at 100% 5%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 65%),linear-gradient(155deg,var(--panel),var(--wash))}
+main[data-window=compact] #pill,main[data-window=compact]{background:var(--panel);color:var(--ink)}
+.desktop body:has(main[data-window=compact]){background:#fff8ef}
+.desktop body:has(main.night[data-window=compact]){background:#20223e}
+main #mini,main #settings output{color:var(--accent)}
+main #settings h2 small,main #status{color:var(--muted)}
+main #settings h2 small{font-size:12px;font-weight:650}
+main .row button,#settings #accept{border-radius:16px}
+main #actions{gap:1px;padding:2px;border-radius:15px}
+.desktop #face header{padding:10px 10px 0 14px;gap:3px}
+.desktop #face header h1{font-size:16px;letter-spacing:-.04em}
+.desktop #face #windowTools{margin-left:auto;gap:2px}
+.desktop #settings #windowTools{margin-left:7px;gap:2px}
+.desktop #windowTools button{border-radius:10px}
+main #actions button:hover:enabled,main #windowTools button:hover:enabled{filter:none;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+main #windowTools #quit:hover{background:#c03942;color:white}
+main.glass button:hover:enabled{filter:brightness(.97)}
+main.glass.night button:hover:enabled{filter:brightness(1.13)}
+main #settings #pages,main #settings #poses,main #ambience{padding:4px;gap:4px;border-radius:16px}
+main #settings :is(#pages,#poses,#ambience) button{border-radius:12px;color:var(--muted);font-weight:730}
+main #settings :is(#pages,#poses,#ambience) button[aria-pressed=true]{color:var(--accent);background:var(--panel);box-shadow:0 1px 5px var(--shade)}
+main #settings .pick,main #settings #background .pick,main #settings #testSound{border-radius:15px}
+main.glass :is(#actions,#pages,#poses,#ambience,#close,#reset,.stepper,#tray),
+main.glass #settings :is(.pick,#background .pick,select,#testSound,#chooseSound){
+  --edge:color-mix(in srgb,var(--rim-color) calc(100% - var(--solid)),transparent);
+  background:color-mix(in srgb,var(--soft) var(--solid),var(--lens));
+  color:var(--ink);border:1px solid color-mix(in srgb,var(--line) 55%,transparent);
+  box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 2px var(--edge),0 3px 8px var(--shade);
+  backdrop-filter:blur(var(--blur)) saturate(var(--sat))
+}
+main.glass #settings select:hover{border-color:var(--accent)}
+main.glass #settings .pick:hover{background:var(--soft)}
+main #toggle,main #settings #accept,main #pill #pillToggle{
+  background:var(--primary);color:var(--primary-text);box-shadow:none
+}
+main.glass #toggle,main.glass #settings #accept,main.glass #pill #pillToggle{
+  box-shadow:inset 0 1px 1px var(--rim-color),0 3px 9px var(--shade)
+}
+main[data-state=work] #toggle,main[data-state=work] #pill #pillToggle{--primary:#276a61;--primary-text:#fff}
+main.night[data-state=work] #toggle,main.night[data-state=work] #pill #pillToggle{--primary:#b4e7d9;--primary-text:#183b38}
+main #settings input[type=range]{
+  appearance:none;display:block;width:100%;height:28px;cursor:pointer;border:0;
+  background:transparent;padding:0;outline-offset:2px;border-radius:12px;touch-action:pan-y;
+}
+#settings input[type=range]::-webkit-slider-runnable-track{
+  height:6px;border-radius:10px;background:linear-gradient(to right,var(--fill) 0 var(--progress),var(--track) var(--progress) 100%)
+}
+#settings input[type=range]::-webkit-slider-thumb{
+  appearance:none;height:18px;width:18px;margin-top:-6px;background:var(--fill);border-radius:50%;
+  border:3px solid #fffaf3;box-shadow:0 0 0 1px #21121e24,0 2px 4px #0e18313d
+}
+#settings input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 5px color-mix(in srgb,var(--fill) 22%,transparent)}
+#settings input[type=range]:disabled{opacity:.52;cursor:default}
+#settings input[type=range]::-moz-range-progress{height:6px;border-radius:10px;background:var(--fill)}
+#settings input[type=range]::-moz-range-track{height:6px;border-radius:10px;background:var(--track)}
+#settings input[type=range]::-moz-range-thumb{background:var(--fill);border:3px solid white;border-radius:50%}
+#settings #glassMode{margin-bottom:10px}
+#settings #soundPanel{padding:0 3px 8px}
+#settings #soundPanel .setting{margin:8px 0 2px}
+#settings #soundPanel #soundArt{display:block;width:96px;height:88px;margin:2px auto 6px;shape-rendering:geometricPrecision}
+#settings #soundPanel #testSound{margin:8px 0 18px;min-height:40px;padding:6px}
+#signalFile{display:flex;align-items:center;gap:8px;margin:12px 0}
+#signalName{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:14px}
+#chooseSound,#clearSound{border-radius:12px;font-size:14px;padding:0 12px;background:var(--soft)}
+#clearSound{padding:0}
+#ambience{display:flex;background:var(--soft)}
+#ambience button{flex:1;min-width:0;font-size:14px;gap:5px}
+#ambience svg{width:17px}
+#soundPanel h2{border-top:1px solid var(--line);padding-top:14px;margin-bottom:10px}
+#tray{display:none}
+.desktop #tray{display:flex;border-radius:14px;width:38px;height:38px;background:var(--panel);color:var(--ink);z-index:2}
+.desktop main.glass #tools :is(#tray,#actions){background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--ink)}
+.desktop #tray:hover{background:var(--soft)}
+#tray svg{width:19px;height:19px}
+#settings #scrollArea{padding:7px 8px 14px;margin:0 -8px}
+.sky,#face figure svg{shape-rendering:geometricPrecision}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  main.glass :is(#actions,#pages,#poses,#ambience,#reset,.stepper,#tray),main.glass #settings :is(.pick,#background .pick,select,#testSound,#chooseSound){background:var(--soft);backdrop-filter:none}
+}
+@media(forced-colors:active){main #settings input[type=range]{appearance:auto}}
+
+.desktop #settings #close{width:34px;height:34px;min-height:34px;border-radius:12px}
+.desktop #settings #close:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+main #actions button:focus-visible{outline-width:2px}
+#hint{
+  position:fixed;z-index:100;pointer-events:none;max-width:calc(100vw - 16px);
+  font:500 12px/16px "Segoe UI",sans-serif;text-align:center;
+  color:#fafafa;background:#141415;border:1px solid #ffffff20;
+  padding:5px 8px;border-radius:6px;box-shadow:0 3px 9px #0003;
+}
+@media(prefers-reduced-motion:no-preference){
+  #hint:not([hidden]){animation:hintIn .11s ease-out}
+  @keyframes hintIn{from{opacity:0;transform:translateY(2px)}}
+}
+@media(forced-colors:active){#hint{border-color:CanvasText}}
+#tools{display:flex;align-items:center;justify-content:space-between;position:relative;order:1;flex:none;padding:0 15px 15px;z-index:2}
+#tools #actions{margin:0;height:38px;border-radius:14px;background:var(--panel);color:var(--ink);align-items:center;gap:2px}
+#tools #actions button{height:32px;min-height:32px;width:32px;min-width:32px;border-radius:12px}
+#tools #actions button:hover:enabled{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#tools #actions button:active{transform:scale(.94)}
+#tools #tray:hover{filter:brightness(1.12)}
+.desktop #face #rail,.desktop #face #clock,.desktop #face #status{flex:none}
+@media(max-height:650px){
+ .desktop #face #status{margin-top:12px}
+ .desktop #face #rail{margin:6px auto 16px}
+ .desktop #face .stepper{margin-top:13px}
+}
+@media(max-height:560px){
+ .desktop #face #status{margin-top:5px}
+ .desktop #face #rail{margin:4px auto 10px}
+ .desktop #face .stepper{margin-top:8px}
+}
+
+/* The native window clips the corners. The WebView paints to every edge. */
+.desktop main[data-window=compact] #pill{border-radius:0}
+.desktop main.glass[data-window=compact]{
+  background:radial-gradient(ellipse at 14% 0%,color-mix(in srgb,var(--primary) var(--glassTint),transparent),transparent 66%),
+    radial-gradient(ellipse at 90% 100%,color-mix(in srgb,var(--active,#84c9ff) var(--glassTint),transparent),transparent 68%),var(--panel)
+}
+.desktop main.glass[data-window=compact] #pill{
+  background:linear-gradient(164deg,color-mix(in srgb,white var(--glassTint),transparent),transparent 47%);
+  box-shadow:inset 0 1px color-mix(in srgb,var(--rim-color) calc(100% - var(--solid)),transparent);
+  backdrop-filter:blur(var(--blur)) saturate(var(--sat))
+}
+#palettes{display:flex;justify-content:space-between;margin:9px 0 16px;gap:3px}
+#palettes button{
+  width:clamp(30px,9cqw,38px);height:clamp(30px,9cqw,38px);min-width:0;min-height:0;
+  border-radius:50%;background:var(--swatch,var(--soft));color:var(--ink);
+  box-shadow:inset 0 0 0 1px #80808050
+}
+#palettes button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+#palettes button:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#palettes svg{width:17px}
+#colors{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 15px}
+#colors label,#colors button{font-size:13px;font-weight:700;gap:5px;margin:0}
+#colors button{color:var(--accent);padding:3px 4px;min-width:0}
+#colors input{appearance:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;width:25px;height:25px;padding:2px;background:var(--soft)}
+#colors input::-webkit-color-swatch-wrapper{padding:0}
+#colors input::-webkit-color-swatch{border:0;border-radius:5px}
+@container(max-width:365px){#colors label{flex-direction:column}}
+main[data-palette],main.glass[data-palette]{
+ --soft:color-mix(in srgb,var(--panel),var(--ink) 8%);
+ --line:color-mix(in srgb,var(--panel),var(--ink) 23%);
+ --muted:color-mix(in srgb,var(--panel),var(--ink) 78%);
+ --wash:color-mix(in srgb,var(--panel),var(--primary) 5%);
+ --track:var(--line);--fill:var(--accent);
+ --lens:color-mix(in srgb,var(--soft) 64%,transparent);
+ --sky:linear-gradient(175deg,var(--panel) 12%,var(--wash) 53%,color-mix(in srgb,var(--primary) 38%,var(--panel)) 88%);
+}
+main[data-palette] #face,main[data-palette] #preview{background:var(--sky)}
+main[data-palette] #background .thumb,main[data-palette] #background svg{color:var(--accent)}
+main[data-palette] #face.custom::before{background:linear-gradient(color-mix(in srgb,var(--panel) 94%,transparent),color-mix(in srgb,var(--panel) 81%,transparent) 50%,transparent 86%),var(--photo) center/cover}
+main[data-palette] #face .waves{opacity:.42}
+main[data-palette][data-state=work] :is(#toggle,#pill #pillToggle){background:var(--active);color:var(--active-ink)}
+main[data-palette][data-state=work] #rail div{background:var(--active)}
+main[data-palette][data-state=work] #dial #arc{stroke:var(--active)}
+main[data-palette] #tools #actions,main[data-palette] #tools #tray{background:color-mix(in srgb,var(--panel) 93%,transparent)}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ .desktop main.glass[data-window=compact] #pill{background:var(--panel);box-shadow:none;backdrop-filter:none}
+}

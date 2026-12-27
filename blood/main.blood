@@ -1,0 +1,77 @@
+namespace pomodoro
+
+@derive(Copy)
+priv enum State { Idle, Work, Paused, Finish }
+
+@derive(Copy)
+priv struct Timer {
+    state: State,
+    minutes: u64,
+    remaining: u64,
+    deadline: u64,
+}
+
+priv fn idle(minutes: u64) -> Timer {
+    Timer { state: .Idle, minutes, remaining: minutes * 60000, deadline: 0 }
+}
+
+// The UI supplies monotonic timestamps. A delayed tick cannot extend a session.
+priv fn apply(mut timer: Timer, action: str, n: u64) {
+    if action == "reset" {
+        timer = idle(timer.minutes)
+    } else if action == "set" {
+        if (timer.state is .Idle || timer.state is .Finish) && n >= 1 && n <= 99 {
+            timer = idle(n)
+        }
+    } else if action == "start" {
+        if timer.state is .Work { return }
+        let duration = if timer.state is .Finish { timer.minutes * 60000 } else { timer.remaining }
+        if n > std.u64.MAX - duration { return }
+        timer.remaining = duration
+        timer.deadline = n + timer.remaining
+        timer.state = .Work
+    } else if timer.state is .Work && (action == "tick" || action == "pause") {
+        if n >= timer.deadline {
+            timer.remaining = 0
+            timer.state = .Finish
+        } else {
+            timer.remaining = timer.deadline - n
+            if action == "pause" { timer.state = .Paused }
+        }
+    }
+}
+
+priv fn respond(mut timer: Timer, line: str) -> str {
+    let fields = line.trim().split(" ")
+    if fields.len() == 2 {
+        let value: Option<u64> = try std.num.parse_u64(fields[1])
+        if value is .Some(n) {
+            apply(mut timer, fields[0], n)
+        }
+    }
+    let state = match timer.state {
+        .Idle => "idle",
+        .Work => "work",
+        .Paused => "paused",
+        .Finish => "finish",
+    }
+    "$state ${timer.minutes} ${timer.remaining}\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let timer = idle(25)
+    let chunk = std.bytes.Bytes.new()
+    let line = std.bytes.Bytes.new()
+    while std.sys.Stdio.read_in(mut chunk)? > 0 {
+        for byte in chunk.view_of() {
+            if byte == '\n' {
+                let command = line.to_str() ?? ""
+                std.sys.Stdio.write_out(respond(mut timer, command))?
+                line.clear()
+            } else {
+                line.push_byte(byte)
+            }
+        }
+        chunk.clear()
+    }
+}

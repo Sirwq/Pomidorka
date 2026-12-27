@@ -1,0 +1,99 @@
+#![dialect(Rust)]
+
+use std::io::{self, Write};
+
+#[derive(Clone, Copy, PartialEq)]
+enum State {
+    Idle,
+    Work,
+    Paused,
+    Finish,
+}
+
+struct Timer {
+    state: State,
+    minutes: u64,
+    remaining_ms: u64,
+    deadline_ms: u64,
+}
+
+impl Timer {
+    fn new(minutes: u64) -> Self {
+        Self {
+            state: State::Idle,
+            minutes,
+            remaining_ms: minutes * 60_000,
+            deadline_ms: 0,
+        }
+    }
+
+    fn apply(&mut self, command: &str, value: u64) {
+        match command {
+            "set" => {
+                if (self.state == State::Idle || self.state == State::Finish)
+                    && value >= 1 && value <= 99
+                {
+                    *self = Self::new(value);
+                }
+            }
+            "reset" => *self = Self::new(self.minutes),
+            "start" => {
+                if self.state == State::Work {
+                    return;
+                }
+                let duration = if self.state == State::Finish {
+                    self.minutes * 60_000
+                } else {
+                    self.remaining_ms
+                };
+                if let Some(deadline) = value.checked_add(duration) {
+                    self.deadline_ms = deadline;
+                    self.remaining_ms = duration;
+                    self.state = State::Work;
+                }
+            }
+            "tick" | "pause" => {
+                if self.state == State::Work {
+                    // A late pause must finish the session, even after a delayed tick.
+                    self.remaining_ms = self.deadline_ms.saturating_sub(value);
+                    if self.remaining_ms == 0 {
+                        self.state = State::Finish;
+                    } else if command == "pause" {
+                        self.state = State::Paused;
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn handle(&mut self, line: &str) {
+        let mut fields = line.split_whitespace();
+        if let (Some(command), Some(number), None) = (fields.next(), fields.next(), fields.next()) {
+            if let Ok(value) = number.parse::<u64>() {
+                self.apply(command, value);
+            }
+        }
+    }
+
+    fn state_name(&self) -> &'static str {
+        match self.state {
+            State::Idle => "idle",
+            State::Work => "work",
+            State::Paused => "paused",
+            State::Finish => "finish",
+        }
+    }
+}
+
+fn main() -> io::Result<()> {
+    let mut timer = Timer::new(25);
+    let mut output = io::stdout();
+    for line in io::stdin().lines() {
+        let text = line?;
+        timer.handle(text.as_str());
+        writeln!(output, "{} {} {}", timer.state_name(), timer.minutes, timer.remaining_ms)?;
+        output.flush()?;
+    }
+    Ok(())
+}

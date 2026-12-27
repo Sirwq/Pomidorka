@@ -1,0 +1,75 @@
+﻿/* Keep the native control and its anchored, viewport-aware top-layer picker. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  #settings select,
+  #settings select::picker(select) {
+    appearance: base-select;
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  #settings select {
+    width: min(61%, 11.6em);
+    padding: 8px 13px;
+    background: var(--soft);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #settings select:is(:hover, :open) {
+    border-color: var(--accent);
+  }
+
+  #settings select::picker-icon {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    margin: -3px 1px 0 auto;
+    border: solid var(--muted);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  #settings select:open::picker-icon {
+    transform: translateY(3px) rotate(225deg);
+    border-color: var(--accent);
+  }
+
+  #settings select::picker(select) {
+    margin-block: 4px;
+    padding: 4px;
+    background: var(--panel);
+    box-shadow: 0 4px 14px #19122926;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+
+  #settings option {
+    padding: 8px 9px;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  #settings option:checked {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  #settings option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+  }
+
+  #settings option:is(:hover, :focus-visible) {
+    background: var(--soft);
+  }
+
+  #settings option:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+}

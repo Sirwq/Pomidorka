@@ -1,0 +1,5 @@
+Package {
+    name: "pomodoro"
+    version: "0.1.0"
+    entry: "pomodoro.main"
+}

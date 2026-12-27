@@ -1,0 +1,54 @@
+namespace pomodoro
+
+test "duration accepts whole minutes from 1 to 99" {
+    let timer = idle(25)
+    for line in ["pause 0", "tick 1", "set 0", "set -1", "set 100", "set 1.5", "set x", "set"] {
+        assert respond(mut timer, line) == "idle 25 1500000\n"
+    }
+    assert respond(mut timer, "set 99\r") == "idle 99 5940000\n"
+    assert respond(mut timer, "set 1") == "idle 1 60000\n"
+}
+
+test "a repeated start cannot move the deadline and ticks may arrive late" {
+    let timer = idle(1)
+    for line in ["start 5000", "start 6000", "set 2"] {
+        assert respond(mut timer, line) == "work 1 60000\n"
+    }
+    assert respond(mut timer, "tick 6000") == "work 1 59000\n"
+    assert respond(mut timer, "tick 64999") == "work 1 1\n"
+    assert respond(mut timer, "tick 81000") == "finish 1 0\n"
+    assert respond(mut timer, "tick 82000") == "finish 1 0\n"
+}
+
+test "pause locks duration and retains fractional seconds" {
+    let timer = idle(1)
+    assert respond(mut timer, "start 0") == "work 1 60000\n"
+    for line in ["pause 1250", "pause 5000", "set 5", "tick 90000"] {
+        assert respond(mut timer, line) == "paused 1 58750\n"
+    }
+    assert respond(mut timer, "start 100000") == "work 1 58750\n"
+    assert respond(mut timer, "tick 158749") == "work 1 1\n"
+    assert respond(mut timer, "tick 158750") == "finish 1 0\n"
+}
+
+test "late pause finishes and permits both restarting and editing" {
+    let timer = idle(1)
+    assert respond(mut timer, "start 0") == "work 1 60000\n"
+    assert respond(mut timer, "pause 60001") == "finish 1 0\n"
+    assert respond(mut timer, "start 70000") == "work 1 60000\n"
+    assert respond(mut timer, "tick 130000") == "finish 1 0\n"
+    assert respond(mut timer, "set 2") == "idle 2 120000\n"
+}
+
+test "reset retains the chosen duration even after long uptime" {
+    let timer = idle(3)
+    for paused in [false, true] {
+        assert respond(mut timer, "start 5000000000") == "work 3 180000\n"
+        assert respond(mut timer, "tick 5000003000") == "work 3 177000\n"
+        if paused {
+            assert respond(mut timer, "pause 5000004000") == "paused 3 176000\n"
+        }
+        assert respond(mut timer, "reset 5000005000") == "idle 3 180000\n"
+        assert respond(mut timer, "tick 5000200000") == "idle 3 180000\n"
+    }
+}
